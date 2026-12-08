@@ -1,6 +1,7 @@
 
 import time
 
+
 def obter_float(mensagem):
 
     while True:
@@ -14,6 +15,7 @@ def obter_float(mensagem):
             print()
             print("Digite apenas números inteiros!")
             print()
+
 
 def obter_float_positivo(mensagem):
 
