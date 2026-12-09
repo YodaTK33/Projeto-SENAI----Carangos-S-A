@@ -4,5 +4,5 @@ Washto mandou fazer
 Integrantes:
 
 * Felipe Lutierre Queiroz Cora
-* Elias Costas Santos
+* Elias DáD Costas Santos
 * Italo Santiago De Bruyne
