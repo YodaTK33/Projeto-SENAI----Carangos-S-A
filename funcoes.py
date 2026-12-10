@@ -426,5 +426,20 @@ def onibus_andando():
     # 36	    Ciano
     # 37	    Branco
 
-onibus_andando()
+
+def obter_sim_ou_nao(mensagem):
+    while True:
+
+        a = str(input(mensagem))
+
+        if a in ["Não", "N", "Nã", "No", "Nao", "nao", "n", "não", "nã", "no", "na", "NAO", "NÃO", "NÃo"]:
+            return 0
+
+        elif a in ["Sim", "s", "S", "Si", "Yes", "yes", "ye", "yea", "y", "y", "sim", "si", "SIM", "SiM", "sIm"]:
+            return 1
+
+        else:
+            print()
+            print("Digite sim ou não!")
+            print()
 
