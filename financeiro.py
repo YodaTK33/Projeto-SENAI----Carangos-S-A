@@ -1,1 +1,5 @@
-#lançando o financeiro
+
+
+
+def financeiro():
+    pass

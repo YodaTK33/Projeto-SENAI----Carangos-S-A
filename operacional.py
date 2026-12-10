@@ -3,5 +3,14 @@ import time
 
 import utils
 
-def producao_real():
-    pass
+import interfaces
+
+def operacional():
+
+    interfaces.titulo_x100("Operacional")
+
+    
+
+
+
+operacional()
