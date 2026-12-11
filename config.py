@@ -16,10 +16,11 @@ CAPACIDADE_DIARIA_PADRAO = 10
 
 CAPACIDADE_DIARIA_NOITE = 8
 
-#manhã + tarde
-CAPACIDADE_PADRAO_2TURNOS = 500
+CAPACIDADE_MENSAL_PADRAO = 250
+
+CAPACIDADE_MENSAL_NOITE = 200
 
 #capacidade ideal
-CAPACIDADE_TOTAL = 700
+CAPACIDADE_TOTAL_MENSAL = 700
 
 #=========================================================================================================================

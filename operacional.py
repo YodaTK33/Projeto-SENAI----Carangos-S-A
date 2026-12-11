@@ -60,6 +60,11 @@ def operacional():
 
     projecao_anual = projecao_mensal * 12
 
-    diferenca = projecao_mensal
+    with open("relatorio.txt", "w", encoding="utf-8") as arquivo:
+        arquivo.write("==============Relatório do Operacional===============")
+        arquivo.write("-"*90)
+        arquivo.write(f"|  Turno  |   Seg   |   Ter   |   Qua   |   Qui   |   Sex   |   Sab   |  Total | Média/dia | Proj.mês | Ideal mês |Eficiência|")
+        arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |          |")
+
 
 operacional()
