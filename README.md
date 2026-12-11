@@ -1,8 +1,9 @@
-# Projeto-de-Washto
-Washto mandou fazer
+
+# Projeto SENAI : Sistema Carangos S/A
+Professor: Washington
 
 Integrantes:
 
 * Felipe Lutierre Queiroz Cora
-* Elias DáD Costas Santos De Bruyne
+* Elias Costa dos Santos 
 * Italo Santiago Lima
