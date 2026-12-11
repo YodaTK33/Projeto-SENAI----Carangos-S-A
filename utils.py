@@ -10,6 +10,7 @@ def obter_float(mensagem):
         try:
 
             a = float(input(mensagem))
+            return a
 
         except ValueError:
 
@@ -50,6 +51,7 @@ def obter_inteiro(mensagem):
         try:
 
             a = int(input(mensagem))
+            return a
             
         except ValueError:
             print()
@@ -79,6 +81,31 @@ def obter_inteiro_positivo(mensagem):
             print()
             print("Digite apenas números inteiros!")
             print()
+
+
+def obter_inteiro_positivo_ou_zero(mensagem):
+
+    while True:
+
+        try:
+
+            a = int(input(mensagem))
+
+            if a >= 0:
+
+                return a
+            
+            else:
+
+                print()
+                print("Digite um valor positivo!")
+                print()
+
+        except ValueError:
+            print()
+            print("Digite apenas números inteiros!")
+            print()
+
 
 def opcoes_de_escolha(mensagem, maior, menor):
     while True:
@@ -120,6 +147,107 @@ def obter_sim_ou_nao(mensagem):
             print()
             print("Digite sim ou não!")
             print()
+
+
+def obter_nome(mensagem):
+
+    while True:
+
+        a = str(input(mensagem))
+
+        if a.isalpha():
+            return a
+
+        else:
+            print()
+            print("Digite um nome válido!")
+            print()
+
+def obter_cpf(mensagem):
+
+    while True:
+
+        a = str(input(mensagem))
+
+        if len(a.replace(".", "").replace("-", "")) == 11:
+            return a
+
+        elif len(a.replace(".", "").replace("-", "")) < 11:
+            print()
+            print("Cpf inválido! Muito pequeno.")
+            print()
+
+        elif len(a.replace(".", "").replace("-", "")) > 11:
+            print()
+            print("Cpf inválido! Muiro longo.")
+            print()
+
+        elif a.isalpha():
+            print()
+            print("Cpf inválido!")
+            print()
+
+
+def obter_endereco(mensagem):
+    while True:
+        a = str(input(mensagem))
+
+        if a.isalpha():
+            return a
+        
+        else:
+            print()
+            print("Digite um endereçço válido!")
+            print()
+
+def obter_DDD(mensagem):
+
+    while True:
+
+        a = int(input(mensagem))
+
+        if len(str(a)) == 2:
+            return a
+
+        elif len(str(a)) > 2:
+            print()
+            print("DDD muito grande!")
+            print()
+        else:
+            print()
+            print("DDD muito curto!")
+            print()
+
+
+def obter_telefone(mensagem):
+
+    while True:
+
+        try:
+            a = int(input(mensagem))
+
+            if len(str(a)) == 9:
+                return a
+
+            elif len(str(a)) > 9:
+
+                print()
+                print("Telefone muito longo!")
+                print()
+
+            elif len(str(a)) < 9:
+                print()
+                print("Telefone muito curto!")
+                print()
+
+        except ValueError:
+
+            print()
+            print("Digite apenas número inteiros!")
+            print()
+
+
+
 
 #=============================================================================================================
 
@@ -195,4 +323,22 @@ def obter_producao_noite(mensagem):
             print("Digite apenas números inteiros!")
             print()
 
+
+def obter_horas_trabalhadas(mensagem):
+
+    while True:
+
+        print("Max: 300")
+        a = int(input(mensagem))
+
+        if 300 <= a >= 0:
+            return a
+
+        else:
+            print()
+            print("Digite um valor válido!")
+            print()
+
+
 #=========================================================================================
+

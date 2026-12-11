@@ -1,7 +1,7 @@
 
 import time
 
-def imprimir_lento(texto, velocidade=0.001):
+def imprimir_lento(texto, velocidade=0.0000001):
     for i in texto:
         print(i, end="", flush=True)
         time.sleep(velocidade)
