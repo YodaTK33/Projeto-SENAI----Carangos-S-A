@@ -118,5 +118,3 @@ def operacional():
         arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |          |\n")
         arquivo.write(f"|  Geral  |{"":^9}|{"":^9}|{"":^9}|{"":^9}|{"":^9}|{"":^9}|{round(total_semanal, 2):^8}|{round(media_diaria, 2):^11}|{round(projecao_mensal, 2):^10}|{config.CAPACIDADE_TOTAL_MENSAL:^11}|{f"{round(eficiencia_total, 2)}%":^10}|\n")
         arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |          |\n")
-
-operacional()
