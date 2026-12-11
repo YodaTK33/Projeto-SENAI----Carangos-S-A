@@ -37,7 +37,7 @@ def Sistema_Carangos_SA():
                 operacional.operacional()
 
             case 2:
-                pass
+                estoque.estoque()
 
             case 3:
                 financeiro.financeiro()

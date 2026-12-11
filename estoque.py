@@ -1,5 +1,12 @@
 #ESTOQUE DE INSUMOS
 
-print("====================================")
-print("=========ESTOQUE DE INSUMOS=========")
-print("====================================")
+
+def estoque():
+
+    while True:
+
+        print("====================================")
+        print("=========ESTOQUE DE INSUMOS=========")
+        print("====================================")
+        
+        break
