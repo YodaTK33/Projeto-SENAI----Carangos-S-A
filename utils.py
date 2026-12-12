@@ -167,37 +167,54 @@ def obter_cpf(mensagem):
 
     while True:
 
-        a = str(input(mensagem))
+        cpf = str(input(mensagem))
 
-        if len(a.replace(".", "").replace("-", "")) == 11:
-            return a
+        if len(cpf.replace(".", "").replace("-", "")) == 11:
 
-        elif len(a.replace(".", "").replace("-", "")) < 11:
+            cpf = cpf.replace(".", "").replace("-", "")
+
+            cpf = f"{cpf[0:3]}.{cpf[3:6]}.{cpf[6:9]}-{cpf[9:11]}"
+
+            return cpf
+
+        elif len(cpf.replace(".", "").replace("-", "")) < 11:
+
             print()
             print("Cpf inválido! Muito pequeno.")
             print()
 
-        elif len(a.replace(".", "").replace("-", "")) > 11:
+        elif len(cpf.replace(".", "").replace("-", "")) > 11:
+
             print()
-            print("Cpf inválido! Muiro longo.")
+            print("Cpf inválido! Muito longo.")
             print()
 
-        elif a.isalpha():
+        elif cpf.isalpha():
+
             print()
             print("Cpf inválido!")
             print()
 
 
 def obter_endereco(mensagem):
+
     while True:
+
         a = str(input(mensagem))
 
-        if a.isalpha():
+        if a.isalpha() and 4 <=  len(a) <= 12:
             return a
+
+        if len(list(a)) > 12:
+            print()
+            print("Nome de endereço muito longo!")
+            print()
+
+
         
         else:
             print()
-            print("Digite um endereçço válido!")
+            print("Digite um endereço válido!")
             print()
 
 def obter_DDD(mensagem):

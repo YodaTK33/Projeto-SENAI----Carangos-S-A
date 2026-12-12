@@ -22,7 +22,7 @@ def rh():
             print("Digite 0 para voltar")
             print()
 
-            a = input("Pressione qualquer tecla para continuar")
+            a = input("Pressione qualquer tecla para continuar\n\n")
             break
 
         if a.replace(" ", "") == "0":
@@ -68,6 +68,9 @@ def rh():
                         print()
                         input("Pressione qualquer tecla para continuar")
                         break
+                if valido == True:
+                    break
+
 
             print()
             print("Digite 0 para voltar")
@@ -175,6 +178,10 @@ def rh():
 
             salario_liquido = salario_total - desconto_irrf - desconto_inss
 
+            irrf_filho_mensal = 190
+
+            imposto_por_filho = irrf_filho_mensal = filhos
+
             funcionarios[nome] = {
 
                 "cpf":cpf,
@@ -188,19 +195,17 @@ def rh():
                 "salario":salario,
                 "inss":f"{porcentagem_inss*100}% --> R$: {round(desconto_inss, 2)}",
                 "irrf":f"{porcentagem_irrf*100}% --> R$: {round(desconto_irrf, 2)}",
-                "salario_liquido":f"{round(salario_liquido, 2)}"
+                "irrf_filhos":f"R$: {round(imposto_por_filho, 2)}",
+                "salario_liquido":f"R$: {round(salario_liquido, 2)}"
 
             }
 
-        with open("relaorio.txt", "w", encoding="utf-8") as arquivo:
-            arquivo.write("="*52)
-            arquivo.write("Relatório RH")
-            arquivo.write("="*53)
-            arquivo.write(f"\n|{"|":>105}")
-            arquivo.write(f"\n|{"|":>105}")
-            arquivo.write(f"\n|{"|":>105}\n")
-
+        interfaces.relatiorio_rh(funcionarios)
         break
+
+rh()
+
+    
 
 
 
