@@ -202,10 +202,10 @@ def rh():
 
             }
 
-        interfaces.relatorio_rh("relatorio_rh", funcionarios)
+        interfaces.relatorio_rh("relatorio_rh.txt", funcionarios)
         break
 
-rh()
+
 
     
 

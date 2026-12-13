@@ -202,10 +202,10 @@ def obter_endereco(mensagem):
 
         a = str(input(mensagem))
 
-        if a.isalpha() and 4 <=  len(a) <= 12:
+        if 4 <=  len(a) <= 24:
             return a
 
-        if len(list(a)) > 12:
+        if len(list(a)) > 24:
             print()
             print("Nome de endereço muito longo!")
             print()

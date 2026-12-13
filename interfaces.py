@@ -363,7 +363,7 @@ def caixa_8op_maior(titulo, x1, x2, x3, x4, x5, x6, x7, x8):
 
 
 def relatorio_rh(nome_relatorio, dicionario):
-    with open("relatorio.txt", "w", encoding="utf-8") as arquivo:
+    with open(nome_relatorio, "w", encoding="utf-8") as arquivo:
         arquivo.write(" ")
         arquivo.write("="*52)
         arquivo.write("Relatório RH")
@@ -371,14 +371,16 @@ def relatorio_rh(nome_relatorio, dicionario):
 
         for nome in dicionario:
 
-            arquivo.write(f"\n|{"Nome:":^10}{nome:^16}{"|":>}{"Endereço:":^11} {dicionario[nome]["endereco"]:^12}{"|"}{"Horas tarbalhadas no mês":^28}R$:{dicionario[nome]["horas/mes"]:^5}{"|":>3}")
+            arquivo.write(f"\n|{"Nome:":^10}{nome:^16}{"|":>}{"Endereço:":^3} {dicionario[nome]["endereco"]:<26}{"|"}{"Horas tarbalhadas no mês":^28}R$:{dicionario[nome]["horas/mes"]:^5}{"|":>3}")
 
-            arquivo.write(f"\n|{"Cpf:":^10}{dicionario[nome]["cpf"]:^16}{"|":>}{"Filhos:":^12}{dicionario[nome]["filhos"]:^12}{"|"}{"Salário bruto":^22}{dicionario[nome]["salario"]:^8}{"|":>9}")
+            arquivo.write(f"\n|{"Cpf:":^10}{dicionario[nome]["cpf"]:^16}{"|":>}{"Filhos:":^24}{dicionario[nome]["filhos"]:^12}{"|"}{"Salário bruto":^22}{dicionario[nome]["salario"]:^8}{"|":>9}")
 
-            arquivo.write(f"\n|{"Telefone:":^11}({dicionario[nome]["DDD"]:^2}){dicionario[nome]["telefone"]:^11}{"|":>}{"Cargo:":^12}{dicionario[nome]["cargo"]:^12}{"|"}{"Salário liquido":^22}{dicionario[nome]["salario_liquido"]:^4}{"|":>6}")
+            arquivo.write(f"\n|{"Telefone:":^11}({dicionario[nome]["DDD"]:^2}){dicionario[nome]["telefone"]:^11}{"|":>}{"Cargo:":^12}{dicionario[nome]["cargo"]:^24}{"|"}{"Salário liquido":^22}{dicionario[nome]["salario_liquido"]:^4}{"|":>10}")
 
             arquivo.write(f"\n")
             arquivo.write(" ")
             arquivo.write(f"{"-"*114}")
+
         
+
 

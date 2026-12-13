@@ -64,7 +64,6 @@ def financeiro():
 
                         print(despesas)
                         print("Despesa cadastrada")
-financeiro()
     
 
 
