@@ -193,14 +193,16 @@ def rh():
                 "horas/mes":horas_trabalhadas_mes,
                 "horas_extra":horas_extra,
                 "salario":salario,
-                "inss":f"{porcentagem_inss*100}% --> R$: {round(desconto_inss, 2)}",
-                "irrf":f"{porcentagem_irrf*100}% --> R$: {round(desconto_irrf, 2)}",
-                "irrf_filhos":f"R$: {round(imposto_por_filho, 2)}",
-                "salario_liquido":f"R$: {round(salario_liquido, 2)}"
+                "porcentagem_inss":f"{porcentagem_inss*100}",
+                "porcentagem_irrf":f"{porcentagem_irrf*100}",
+                "desconto_inss":f"{round(desconto_inss, 2)}",
+                "desconto_irrf":f"{round(desconto_irrf, 2)}",
+                "irrf_filhos":f"{round(imposto_por_filho, 2)}",
+                "salario_liquido":f"{round(salario_liquido, 2)}"
 
             }
 
-        interfaces.relatiorio_rh(funcionarios)
+        interfaces.relatorio_rh("relatorio_rh", funcionarios)
         break
 
 rh()
