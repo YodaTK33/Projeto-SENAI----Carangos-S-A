@@ -82,39 +82,67 @@ def operacional():
 
     eficiencia_total = projecao_mensal / config.CAPACIDADE_TOTAL_MENSAL * 100
 
+    eficiencia_str_manha = utils.eficiencia_string(eficiencia_manha)
+
+    eficiencia_str_tarde = utils.eficiencia_string(eficiencia_tarde)
+
+    eficiencia_str_noite = utils.eficiencia_string(eficiencia_noite)
+
+    eficiencia_str_total = utils.eficiencia_string(eficiencia_total)
+
     
 
+    interfaces.relatorio_operacional("relatorio_operacional.txt", 
+                                     
+                                     producao_manha, producao_tarde, producao_noite, 
 
-    with open("relatorio.txt", "w", encoding="utf-8") as arquivo:
-        arquivo.write("="*52)
-        arquivo.write("Relatório Operacional")
-        arquivo.write("="*53)
-        arquivo.write(f"\n|{"|":>125}")
-        arquivo.write(f"\n|{"|":>125}")
-        arquivo.write(f"\n|{"|":>125}\n")
-        arquivo.write(" ")
-        arquivo.write("-"*124)
-        arquivo.write(" ")
-        arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |          |\n")
-        arquivo.write(f"|  Turno  |   Seg   |   Ter   |   Qua   |   Qui   |   Sex   |   Sab   |  Total | Média/dia | Proj.mês | Ideal mês |Eficiência|\n")
-        arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |          |\n")
-        arquivo.write(" ")
-        arquivo.write("-"*124)
-        arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |          |\n")
-        arquivo.write(f"|  Manhã  |{round(producao_manha[0], 2):^9}|{round(producao_manha[1], 2):^9}|{round(producao_manha[2], 2):^9}|{round(producao_manha[3], 2):^9}|{round(producao_manha[4], 2):^9}|{round(producao_manha[5], 2):^9}|{round(total_semanal_manha, 2):^8}|{round(media_diaria_manha, 2):^11}|{round(proj_mensal_manha, 2):^10}|{config.CAPACIDADE_MENSAL_PADRAO:^11}|{f"{round(eficiencia_manha, 2)}%":^10}|\n")
-        arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |          |\n")
-        arquivo.write(" ")
-        arquivo.write("-"*124)
-        arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |          |\n")
-        arquivo.write(f"|  Tarde  |{round(producao_tarde[0], 2):^9}|{round(producao_tarde[1], 2):^9}|{round(producao_tarde[2], 2):^9}|{round(producao_tarde[3], 2):^9}|{round(producao_tarde[4], 2):^9}|{round(producao_tarde[5], 2):^9}|{round(total_semanal_tarde, 2):^8}|{round(media_diaria_tarde, 2):^11}|{round(proj_mensal_tarde, 2):^10}|{config.CAPACIDADE_MENSAL_PADRAO:^11}|{f"{round(eficiencia_tarde, 2)}%":^10}|\n")
-        arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |          |\n")
-        arquivo.write(" ")
-        arquivo.write("-"*124)
-        arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |          |\n")
-        arquivo.write(f"|  Noite  |{round(producao_noite[0], 2):^9}|{round(producao_noite[1], 2):^9}|{round(producao_noite[2], 2):^9}|{round(producao_noite[3], 2):^9}|{round(producao_noite[4], 2):^9}|{round(producao_noite[5], 2):^9}|{round(total_semanal_noite, 2):^8}|{round(media_diaria_noite, 2):^11}|{round(proj_mensal_noite, 2):^10}|{config.CAPACIDADE_MENSAL_NOITE:^11}|{f"{round(eficiencia_noite, 2)}%":^10}|\n")
-        arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |          |\n")
-        arquivo.write(" ")
-        arquivo.write("-"*124)
-        arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |          |\n")
-        arquivo.write(f"|  Geral  |{"":^9}|{"":^9}|{"":^9}|{"":^9}|{"":^9}|{"":^9}|{round(total_semanal, 2):^8}|{round(media_diaria, 2):^11}|{round(projecao_mensal, 2):^10}|{config.CAPACIDADE_TOTAL_MENSAL:^11}|{f"{round(eficiencia_total, 2)}%":^10}|\n")
-        arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |          |\n")
+                                     eficiencia_manha, eficiencia_tarde, 
+
+                                     eficiencia_noite, eficiencia_total, eficiencia_str_manha, 
+
+                                     eficiencia_str_tarde, eficiencia_str_noite, eficiencia_str_total,
+                                     
+                                     total_semanal_manha, media_diaria_manha, proj_mensal_manha,
+
+                                     proj_mensal_tarde, total_semanal_tarde, total_semanal_noite,
+
+                                     media_diaria_tarde, media_diaria_noite, proj_mensal_noite,
+                                     
+                                      total_semanal, media_diaria, projecao_mensal)
+                                     
+                                     
+
+
+    # with open("relatorio.txt", "w", encoding="utf-8") as arquivo:
+    #     arquivo.write("="*52)
+    #     arquivo.write("Relatório Operacional")
+    #     arquivo.write("="*53)
+    #     arquivo.write(f"\n|{"|":>125}")
+    #     arquivo.write(f"\n|{"|":>125}")
+    #     arquivo.write(f"\n|{"|":>125}\n")
+    #     arquivo.write(" ")
+    #     arquivo.write("-"*124)
+    #     arquivo.write(" ")
+    #     arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |          |\n")
+    #     arquivo.write(f"|  Turno  |   Seg   |   Ter   |   Qua   |   Qui   |   Sex   |   Sab   |  Total | Média/dia | Proj.mês | Ideal mês |Eficiência|\n")
+    #     arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |          |\n")
+    #     arquivo.write(" ")
+    #     arquivo.write("-"*124)
+    #     arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |{f"{round(eficiencia_manha, 2)}%":^10}|\n")
+    #     arquivo.write(f"|  Manhã  |{round(producao_manha[0], 2):^9}|{round(producao_manha[1], 2):^9}|{round(producao_manha[2], 2):^9}|{round(producao_manha[3], 2):^9}|{round(producao_manha[4], 2):^9}|{round(producao_manha[5], 2):^9}|{round(total_semanal_manha, 2):^8}|{round(media_diaria_manha, 2):^11}|{round(proj_mensal_manha, 2):^10}|{config.CAPACIDADE_MENSAL_PADRAO:^11}|{"":^10}|\n")
+    #     arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |{eficiencia_str_manha:^10}|\n")
+    #     arquivo.write(" ")
+    #     arquivo.write("-"*124)
+    #     arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |{f"{round(eficiencia_tarde, 2)}%":^10}|\n")
+    #     arquivo.write(f"|  Tarde  |{round(producao_tarde[0], 2):^9}|{round(producao_tarde[1], 2):^9}|{round(producao_tarde[2], 2):^9}|{round(producao_tarde[3], 2):^9}|{round(producao_tarde[4], 2):^9}|{round(producao_tarde[5], 2):^9}|{round(total_semanal_tarde, 2):^8}|{round(media_diaria_tarde, 2):^11}|{round(proj_mensal_tarde, 2):^10}|{config.CAPACIDADE_MENSAL_PADRAO:^11}|{"":^10}|\n")
+    #     arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |{eficiencia_tarde:^10}|\n")
+    #     arquivo.write(" ")
+    #     arquivo.write("-"*124)
+    #     arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |{f"{round(eficiencia_noite, 2)}%":^10}|\n")
+    #     arquivo.write(f"|  Noite  |{round(producao_noite[0], 2):^9}|{round(producao_noite[1], 2):^9}|{round(producao_noite[2], 2):^9}|{round(producao_noite[3], 2):^9}|{round(producao_noite[4], 2):^9}|{round(producao_noite[5], 2):^9}|{round(total_semanal_noite, 2):^8}|{round(media_diaria_noite, 2):^11}|{round(proj_mensal_noite, 2):^10}|{config.CAPACIDADE_MENSAL_NOITE:^11}|{"":^10}|\n")
+    #     arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |{eficiencia_noite:^10}|\n")
+    #     arquivo.write(" ")
+    #     arquivo.write("-"*124)
+    #     arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |{f"{round(eficiencia_total, 2)}%":^10}|\n")
+    #     arquivo.write(f"|  Geral  |{"":^9}|{"":^9}|{"":^9}|{"":^9}|{"":^9}|{"":^9}|{round(total_semanal, 2):^8}|{round(media_diaria, 2):^11}|{round(projecao_mensal, 2):^10}|{config.CAPACIDADE_TOTAL_MENSAL:^11}|{"":^10}|\n")
+    #     arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |{eficiencia_total:^10}|\n")

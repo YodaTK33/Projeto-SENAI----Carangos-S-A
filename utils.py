@@ -357,5 +357,22 @@ def obter_horas_trabalhadas(mensagem):
             print()
 
 
+def eficiencia_string(eficiencia):
+
+    if eficiencia >= 160:
+        eficiencia = "Acima da meta"
+        return eficiencia
+
+    if 160 > eficiencia >= 95:
+        eficiencia = "Excelente"
+        return eficiencia
+
+    if 95 > eficiencia >= 85:
+        eficiencia = "Adequada"
+        return eficiencia
+
+    else:
+        eficiencia = "Abaixo da meta"
+        return eficiencia
 #=========================================================================================
 

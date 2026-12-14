@@ -1,5 +1,21 @@
  ====================================================Relatório RH=====================================================
 |  Nome:        Felipe     |Endereço: Rua dos Ossos, 43         |  Horas tarbalhadas no mês  R$: 300   |
-|   Cpf:    098.137.815-30 |        Filhos:              0      |    Salário bruto      13500          |
+|   Cpf:    098.137.815-30 |        Filhos:              2      |    Salário bruto      13500          |
+| Telefone: (74) 992054717 |   Cargo:          Supervisor       |   Salário liquido    20722.5         |
+ ------------------------------------------------------------------------------------------------------------------
+|  Nome:       Lutierre    |Endereço: Rua dos Angeles           |  Horas tarbalhadas no mês  R$: 300   |
+|   Cpf:    098.137.815-31 |        Filhos:              0      |    Salário bruto      13500          |
 | Telefone: (75) 992054717 |   Cargo:          Supervisor       |   Salário liquido    20722.5         |
+ ------------------------------------------------------------------------------------------------------------------
+|  Nome:        Angelo     |Endereço: Rua dos Angelicos         |  Horas tarbalhadas no mês  R$: 350   |
+|   Cpf:    098.137.815-32 |        Filhos:              0      |    Salário bruto      35000          |
+| Telefone: (75) 992054717 |   Cargo:           Diretor         |   Salário liquido    57725.0         |
+ ------------------------------------------------------------------------------------------------------------------
+|  Nome:        Jonas      |Endereço: Rua dos malvinos          |  Horas tarbalhadas no mês  R$:9999   |
+|   Cpf:    098.137.815-33 |        Filhos:              4      |    Salário bruto      699930         |
+| Telefone: (78) 992054717 |   Cargo:           Gerente         |   Salário liquido    1617536.55         |
+ ------------------------------------------------------------------------------------------------------------------
+|  Nome:        Lonis      |Endereço: asdaw                     |  Horas tarbalhadas no mês  R$:3000   |
+|   Cpf:    123.123.123-12 |        Filhos:              2      |    Salário bruto      60000          |
+| Telefone: (23) 123123123 |   Cargo:           Operário        |   Salário liquido    135300.0         |
  ------------------------------------------------------------------------------------------------------------------
