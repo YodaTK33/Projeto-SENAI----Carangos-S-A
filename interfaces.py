@@ -367,16 +367,16 @@ def caixa_8op_maior(titulo, x1, x2, x3, x4, x5, x6, x7, x8):
 def relatorio_rh(nome_relatorio, dicionario):
     with open(nome_relatorio, "w", encoding="utf-8") as arquivo:
         arquivo.write(" ")
-        arquivo.write("="*52)
+        arquivo.write("="*46)
         arquivo.write("Relatório RH")
-        arquivo.write("="*53)
+        arquivo.write("="*47)
 
         arquivo.write("\n")
         arquivo.write("\n")
 
         arquivo.write(f"\n")
         arquivo.write(" ")
-        arquivo.write(f"{"-"*114}")
+        arquivo.write(f"{"-"*102}")
         for nome in dicionario:
 
             arquivo.write(f"\n|{"Nome:":^10}{nome:^16}{"|":>}{"Endereço:":^3} {dicionario[nome]["endereco"]:<26}{"|"}{"Horas tarbalhadas no mês":^28}R$:{dicionario[nome]["horas/mes"]:^5}{"|":>3}")
@@ -387,7 +387,7 @@ def relatorio_rh(nome_relatorio, dicionario):
 
             arquivo.write(f"\n")
             arquivo.write(" ")
-            arquivo.write(f"{"-"*114}")
+            arquivo.write(f"{"-"*102}")
 
 
 
