@@ -432,3 +432,23 @@ def relatorio_operacional(titulo, producao_manha, producao_tarde, producao_noite
         arquivo.write("-"*132)
 
 
+
+def relatorio_operacional_json(empresa, modulo, titulo, data, horario, usuario, producao_manha, producao_tarde, producao_noite, total_semanal, projecao_mensal, eficiencia_str):
+
+    with open("relatorio_operacional.json", "w", encoding="utf-8") as arquivo:
+        arquivo.write("{\n\n")
+
+        arquivo.write(f'"Empresa":"{empresa}",\n')
+        arquivo.write(f'"Módulo":"{modulo}",\n')
+        arquivo.write(f'"Título":"{titulo}",\n')
+        arquivo.write(f'"Data":"{data}",\n')
+        arquivo.write(f'"Horário":"{horario}",\n')
+        arquivo.write(f'"Usuário":"{usuario}",\n\n')
+
+        arquivo.write(f'"Dados":"{f"Manhã: {producao_manha}":^12} {f"Tarde: {producao_tarde}":^12} {f"Noite: {producao_noite}":^12}",\n\n')
+
+
+        arquivo.write(f'"Resumo":"{f"Total semanal: {total_semanal}":^22} {f"Projeção mensal: {projecao_mensal}":^22}{f"Eficiência: {eficiencia_str}":^22}"\n')
+
+        arquivo.write("\n}\n")
+

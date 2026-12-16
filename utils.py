@@ -167,16 +167,16 @@ def obter_nome(mensagem):
 def obter_senha(mensagem):
 
     while True:
-        try:
 
-            a = int(input(mensagem))
+        a = input(mensagem)
 
-        except ValueError:
+        if not a.isdigit():
             print()
             print("Digite apenas números!")
             print()
+            continue
 
-        if len(str(a)) != 4:
+        if len(a) != 4:
 
             print()
             print("Digite uma senha de 4 digitos!")
@@ -444,9 +444,23 @@ def obter_hora():
         try:
 
             print()
+            print("-"*80)
             print("Ex: 201017  -->  20:10:17")
             print()
-            a = int(input("Horário:"))
+            a = input("Horário:")
+
+            if len(a) != 6:
+                print()
+                print("Digite um horário válido!")
+                print()
+                continue
+
+            if not a.isdigit():
+                print()
+                print("Digite um horário válido!")
+                print()
+                continue
+            
 
             horario = f"{a[:2]}:{a[2:4]}:{a[4:]}:"
 
@@ -496,10 +510,11 @@ def eficiencia_string(eficiencia):
 
 def registro_ou_login():
 
-    senha_do_administrador = 9999
+    senha_do_administrador = "9999"
 
     #Nome do usuário
     while True:
+        print('Digite "sair"')
         usuario = obter_nome("Usuário: ")
 
         #Não pode ser admin
@@ -507,6 +522,9 @@ def registro_ou_login():
             print()
             print("Digite um nome válido!")
             print()
+
+        elif usuario.replace(" ", "").lower() == "sair":
+            return "sair"
 
         else:
             break
@@ -574,14 +592,14 @@ def registro_ou_login():
         senha = obter_senha("Digite sua senha: ")
 
         #Atribuindo a permissão do usuário
-        pergunta = obter_sim_ou_nao("Administrador?")
+        pergunta = obter_sim_ou_nao("Administrador?\n")
 
         #Precisa saber a senha do admin
         if pergunta == True:
 
             permissao_do_usuario = obter_senha("Senha admin: ")
 
-            if permissao_do_usuario == 9999:
+            if permissao_do_usuario == "9999":
 
                 permissao_do_usuario = "admin"
 
@@ -600,18 +618,18 @@ def registro_ou_login():
     #Se estiver registrado
     if registrado == True:
 
+        print()
+        print("Usuário já registrado!")
+        print()
+        time.sleep(2)
+
         contador = 0
 
         while True:
 
-            print()
-            print("Usuário já registrado!")
-            print()
-            time.sleep(2)
-
             senha_do_usuario = obter_senha("Senha: ")
 
-            if senha_do_usuario == int(senha_correta):
+            if senha_do_usuario == senha_correta:
                 print()
                 print("Login efetuado com sucesso!")
                 print()
@@ -625,7 +643,7 @@ def registro_ou_login():
                 restantes = 5 - contador
 
                 if restantes == 0:
-                    break
+                    return False
 
                 print()
                 print("Senha incorreta!")
