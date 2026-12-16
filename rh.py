@@ -7,6 +7,8 @@ import utils
 
 import config
 
+import json
+
 funcionarios = {}
 
 def rh():

@@ -7,6 +7,8 @@ import interfaces
 
 import config   
 
+import json
+
 dias_da_semana = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"]
 
 producao_manha = []
@@ -25,6 +27,13 @@ def operacional():
     interfaces.titulo_x100("Produção real dos veículos")
     print()
 
+    #===============Cadastrando usuário=============#
+    
+    usuario = utils.registro_ou_login()
+
+    data = utils.obter_data()
+
+    horario = utils.obter_hora()
 
     #Obtendo dados do usuário
     for i in dias_da_semana:
@@ -46,7 +55,9 @@ def operacional():
 
         producao_noite.append(producao_real_noite)
 
-    #Processando os dados
+
+    #======================================Processando os dados===================================
+
     total_semanal_manha = sum(producao_manha)
 
     total_semanal_tarde = sum(producao_tarde)
@@ -90,7 +101,8 @@ def operacional():
 
     eficiencia_str_total = utils.eficiencia_string(eficiencia_total)
 
-    
+
+    #=========================================Jogando os dados na interface===================================
 
     interfaces.relatorio_operacional("relatorio_operacional.txt", 
                                      
@@ -109,9 +121,27 @@ def operacional():
                                      media_diaria_tarde, media_diaria_noite, proj_mensal_noite,
                                      
                                       total_semanal, media_diaria, projecao_mensal)
-                                     
-                                     
 
+
+    #===========================================Dicionário para o json=============================================
+
+    relatorio = {
+
+        "Empresa":"Carangos S/A",
+        "Módulo":"Operacional",
+        "Título":"Produção e Eficiência",
+         "Data":f"{data} {horario}",
+         "Autores":[usuario],
+         "dados":{"manha":producao_manha, "tarde":producao_tarde, "noite":producao_noite},
+         "resumo":{"total_semanal":total_semanal, "projecao_mensal":projecao_mensal, "eficiencia":eficiencia_total}
+     }
+
+    # #==============================================================================================================
+
+    with open("relatorio_operacional.json", "w", encoding="utf-8") as arquivo:
+        json.dump(relatorio, arquivo, indent=4, ensure_ascii=False)
+
+    #==============================================================================================================
 
     # with open("relatorio.txt", "w", encoding="utf-8") as arquivo:
     #     arquivo.write("="*52)

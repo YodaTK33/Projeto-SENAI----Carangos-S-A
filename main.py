@@ -14,6 +14,7 @@ import financeiro
 import estoque
 
 inicializar = False
+
 def Sistema_Carangos_SA():
 
     while True:

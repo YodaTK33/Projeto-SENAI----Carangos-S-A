@@ -406,7 +406,7 @@ def relatorio_operacional(titulo, producao_manha, producao_tarde, producao_noite
         arquivo.write("-"*132)
         arquivo.write(" ")
         arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |                  |\n")
-        arquivo.write(f"|  Turno  |   Seg   |   Ter   |   Qua   |   Qui   |   Sex   |   Sab   |  Total | Média/dia | Proj.mês |Prod. Ideal|Eficiência        |\n")
+        arquivo.write(f"|  Turno  |   Seg   |   Ter   |   Qua   |   Qui   |   Sex   |   Sab   |  Total | Média/dia | Proj.mês |Prod. Ideal|    Eficiência    |\n")
         arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |                  |\n")
         arquivo.write(" ")
         arquivo.write("-"*132)
