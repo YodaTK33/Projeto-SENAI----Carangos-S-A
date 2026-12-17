@@ -247,27 +247,38 @@ def registrar_funcionario_rh():
 
                 for linha in arquivo:
 
-                    nome_registrado, cpf_registrado = linha.split(":")
+                    nome_registrado, cpf_registrado = linha.strip().split(":")
 
-                    if nome.replace(" ", "").lower() == nome_registrado.replace(" ", "").lower():
+                    if nome.lower().replace(" ", "") == nome_registrado.lower().replace(" ", ""):
 
                         nome_cadastrado = True
 
         except FileNotFoundError:
-            break
+            pass
 
-        if nome_cadastrado == True:
-            print()
-            print("Funcionário já cadastrado!")
-            print()
-            time.sleep(3)
+        try:
+        
+            with open("funcionarios_temporarios.txt", "r", encoding="utf-8") as arquivo:
+        
+                for linha in arquivo:
+        
+                    nome_registrado, cpf_registrado = linha.strip().split(":")
+        
+                    if nome.lower().replace(" ", "") == nome_registrado.lower().replace(" ", ""):
+                                
+                        nome_cadastrado = True
+        
+        except FileNotFoundError:
+            pass
 
-        else:
+        if nome_cadastrado == False:
             break
 
     while True:
                             
         cpf = obter_cpf("Cpf: ")
+
+        cpf_json = cpf.replace(".", "").replace("-", "")
 
         cpf_cadastrado = False
 
@@ -279,29 +290,51 @@ def registrar_funcionario_rh():
 
                     nome_registrado, cpf_registrado = linha.strip().split(":")
 
-                    if cpf == cpf_registrado:
-                        print()
-                        print("Cpf já registrado!")
-                        print()
-                        time.sleep(3)
+                    if cpf_json == cpf_registrado:
+
                         cpf_cadastrado = True
 
-            if cpf_cadastrado == False:
+        except FileNotFoundError:
+            pass
 
-                break
+        try:
+
+            with open("funcionarios_temporarios.txt", "r", encoding="utf-8") as arquivo:
+
+                for linha in arquivo:
+
+                    nome_registrado, cpf_registrado = linha.strip().split(":")
+
+                    if cpf_json == cpf_registrado:
+
+                        cpf_cadastrado = True
 
         except FileNotFoundError:
+            pass
+
+        if cpf_cadastrado == False:
             break
 
-    if cpf_cadastrado == False and nome_cadastrado == False:
+    return nome, cpf
 
-        cpf_json = cpf.replace(".", "").replace("-", "")
+def registrar_relatorio_rh_json():
 
-        with open("funcionarios_rh.txt", "a", encoding="utf-8") as arquivo:
+    nome_e_cpf = {}
+
+    with open("funcionarios_temporarios.txt", "r", encoding="utf-8") as arquivo:
+
+        for linha in arquivo:
+
+            nome_registrado, cpf_registrado = linha.strip.split(":")
+
+            nome_e_cpf[nome_registrado] = cpf_registrado
         
-            arquivo.write(f"{nome}:{cpf_json}\n")
 
-        return nome, cpf
+    with open("funcionarios_rh.txt", "a", encoding="utf-8") as arquivo:
+
+        for nome in nome_e_cpf:
+
+            arquivo.write(f"{nome}:{nome_e_cpf[nome]}")
 
 def obter_endereco(mensagem):
 

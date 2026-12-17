@@ -194,13 +194,8 @@ def rh():
 
             }
 
-        with open("funcioonarios_rh.txt", "w", encoding="utf-8") as arquivo:
-            pass
-
-        with open("funcionarios_rh.txt", "a", encoding="utf-8") as arquivo:
+    
         
-            arquivo.write(f"{nome}:{cpf}\n")
-
         interfaces.relatorio_rh("relatorio_rh.txt", funcionarios, data, horario, usuario)
 
         interfaces.relatorio_rh_json(funcionarios, data, horario, usuario)
