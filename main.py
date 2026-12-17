@@ -19,13 +19,15 @@ inicializar = False
 
 def Sistema_Carangos_SA():
 
+
+
+    if inicializar == False:
+        print()
+        interfaces.titulo_x100("Sistema Carangos S/A")
+        print()
+
     while True:
-
-        if inicializar == False:
-            print()
-            interfaces.titulo_x100("Sistema Carangos S/A")
-            print()
-
+        
         interfaces.caixa_5op("Opções", "1- Operacional", "2- Estoque", "3- Financeiro", "4- Recursos Humanos", "5- Apagar relatórios")
 
         print()

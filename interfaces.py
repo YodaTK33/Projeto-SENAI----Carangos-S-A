@@ -388,9 +388,10 @@ def relatorio_rh(nome_relatorio, dicionario, data, horario, usuario):
 
             arquivo.write(f"\n|{"Nome:":^10}{nome:^16}{"|":>}{"Endereço:":^3} {dicionario[nome]["endereco"]:<26}{"|"}{"Horas tarbalhadas no mês":^28}: {dicionario[nome]["horas/mes"]:^5}{"|":>4}")
 
-            arquivo.write(f"\n|{"Cpf:":^10}{dicionario[nome]["cpf"]:^16}{"|":>}{"Filhos:":^24}{dicionario[nome]["filhos"]:^12}{"|"}{"Salário bruto":^22}{dicionario[nome]["salario"]:^8}{"|":>9}")
+            arquivo.write(f"\n|{"Cpf:":^10}{dicionario[nome]["cpf"]:^16}{"|":>}{"Filhos:":^10}{dicionario[nome]["filhos"]:^3}{"|":>24}{"Salário bruto":^22}{dicionario[nome]["salario"]:^8}{"|":>9}")
 
             arquivo.write(f"\n|{"Telefone:":^11}({dicionario[nome]["DDD"]:^2}){dicionario[nome]["telefone"]:^11}{"|":>}{"Cargo:":^12}{dicionario[nome]["cargo"]:^24}{"|"}{"Salário liquido":^22}{dicionario[nome]["salario_liquido"]:^4}{"|":>10}")
+            arquivo.write(f"\n|{"Imposto INSS:":<11}{dicionario[nome]["desconto_inss"]:<14}{"|"}{"Imposto IRFF:":^14}{dicionario[nome]["desconto_irrf"]}")
 
             arquivo.write(f"\n")
             arquivo.write(" ")
@@ -443,6 +444,7 @@ def relatorio_operacional(titulo, producao_manha, producao_tarde, producao_noite
 def relatorio_operacional_json(empresa, modulo, titulo, data, horario, usuario, producao_manha, producao_tarde, producao_noite, total_semanal, projecao_mensal, eficiencia_str):
 
     with open("relatorio_operacional.json", "w", encoding="utf-8") as arquivo:
+
         arquivo.write("{\n\n")
 
         arquivo.write(f'"Empresa":"{empresa}",\n')
@@ -452,10 +454,10 @@ def relatorio_operacional_json(empresa, modulo, titulo, data, horario, usuario, 
         arquivo.write(f'"Horário":"{horario}",\n')
         arquivo.write(f'"Usuário":"{usuario}",\n\n')
 
-        arquivo.write(f'"Dados":"{f"Manhã: {producao_manha}":^12} {f"Tarde: {producao_tarde}":^12} {f"Noite: {producao_noite}":^12}",\n\n')
+        arquivo.write(f'"Dados":"{f"Manhã: {round(producao_manha, 2)}":^12} {f"Tarde: {round(producao_tarde, 2)}":^12} {f"Noite: {round(producao_noite, 2)}":^12}",\n\n')
 
 
-        arquivo.write(f'"Resumo":"{f"Total semanal: {total_semanal}":^22} {f"Projeção mensal: {projecao_mensal}":^22}{f"Eficiência: {eficiencia_str}":^22}"\n')
+        arquivo.write(f'"Resumo":"{f"Total semanal: {round(total_semanal, 2)}":^22} {f"Projeção mensal: {round(projecao_mensal, 2)}":^22}{f"Eficiência: {eficiencia_str}":^22}"\n')
 
         arquivo.write("\n}\n")
 
@@ -478,13 +480,13 @@ def relatorio_rh_json(dicionario, data, horario, usuario):
 
         for nome in dicionario:
 
-            arquivo.write(f'"{"-"*35}":"{"-"*36}",\n')
+            arquivo.write(f'\n\n')
 
             arquivo.write(f'"Nome":"{nome}     Endereço: {dicionario[nome]["endereco"]}     Horas trabalhadas no mês: {dicionario[nome]["horas/mes"]}",\n')
             arquivo.write(f'"Cpf":"{dicionario[nome]["cpf"]}     Filhos: {dicionario[nome]["filhos"]}     Salário bruto: {dicionario[nome]["salario"]}",\n')
-            arquivo.write(f'"Telefone":"{dicionario[nome]["telefone"]}     Cargo: {dicionario[nome]["cargo"]}     Salário líquido: {dicionario[nome]["salario_liquido"]}",\n')
+            arquivo.write(f'"Telefone":"{dicionario[nome]["telefone"]}     Cargo: {dicionario[nome]["cargo"]}     Salário líquido: {dicionario[nome]["salario_liquido"]}"\n')
 
-            arquivo.write(f'"{"-"*35}":"{"-"*36}",\n')
+        arquivo.write(f'\n')
 
         arquivo.write("\n}")
             
