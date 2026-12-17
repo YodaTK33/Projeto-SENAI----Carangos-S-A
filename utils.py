@@ -315,6 +315,10 @@ def registrar_funcionario_rh():
         if cpf_cadastrado == False:
             break
 
+    with open("funcionarios_temporarios.txt", "a", encoding="utf-8") as arquivo:
+
+        arquivo.write(f"{nome}:{cpf_json}\n")
+
     return nome, cpf
 
 def registrar_relatorio_rh_json():
@@ -334,7 +338,7 @@ def registrar_relatorio_rh_json():
 
         for nome in nome_e_cpf:
 
-            arquivo.write(f"{nome}:{nome_e_cpf[nome]}")
+            arquivo.write(f"{nome}:{nome_e_cpf[nome]}\n")
 
 def obter_endereco(mensagem):
 

@@ -194,7 +194,9 @@ def rh():
 
             }
 
-    
+        utils.registrar_relatorio_rh_json()
+
+        with open("")
         
         interfaces.relatorio_rh("relatorio_rh.txt", funcionarios, data, horario, usuario)
 
