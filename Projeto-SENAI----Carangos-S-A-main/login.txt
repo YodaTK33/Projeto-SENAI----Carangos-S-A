@@ -1,0 +1,7 @@
+admin:Felipe:0000
+admin:Elias:1234
+admin:Ítalo:4321
+admin:Washington:1010
+admin:Felipoe:0212
+usuario:Matheus:1234
+usuario:jeremias:1232
