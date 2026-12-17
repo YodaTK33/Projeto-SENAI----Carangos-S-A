@@ -379,7 +379,7 @@ def relatorio_rh(nome_relatorio, dicionario):
         arquivo.write(f"{"-"*102}")
         for nome in dicionario:
 
-            arquivo.write(f"\n|{"Nome:":^10}{nome:^16}{"|":>}{"Endereço:":^3} {dicionario[nome]["endereco"]:<26}{"|"}{"Horas tarbalhadas no mês":^28}R$:{dicionario[nome]["horas/mes"]:^5}{"|":>3}")
+            arquivo.write(f"\n|{"Nome:":^10}{nome:^16}{"|":>}{"Endereço:":^3} {dicionario[nome]["endereco"]:<26}{"|"}{"Horas tarbalhadas no mês":^28}: {dicionario[nome]["horas/mes"]:^5}{"|":>3}")
 
             arquivo.write(f"\n|{"Cpf:":^10}{dicionario[nome]["cpf"]:^16}{"|":>}{"Filhos:":^24}{dicionario[nome]["filhos"]:^12}{"|"}{"Salário bruto":^22}{dicionario[nome]["salario"]:^8}{"|":>9}")
 

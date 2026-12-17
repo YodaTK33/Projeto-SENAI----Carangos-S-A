@@ -218,7 +218,9 @@ def financeiro():
 
                         while True:
                                 try:
+                                    print()
                                     opcoes = utils.opcoes_de_escolha("Escolha uma opção: ", 8, 1)
+                                    print()
                                     break
                                 
                                 except ValueError:

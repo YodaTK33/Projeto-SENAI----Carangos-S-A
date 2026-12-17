@@ -1,12 +1,14 @@
 {
+
 "Empresa":"Carangos S/A",
 "Módulo":"Operacional",
 "Título":"Produção e Eficiência",
 "Data":"20/12/2026",
 "Horário":"20:20:20:",
-"Usuário":"Felipe",
+"Usuário":"None",
 
-"Dados":"Manhã: [999, 2, 2, 2, 2, 2] Tarde: [2, 2, 2, 2, 2, 2] Noite: [2, 2, 2, 2, 2, 22]",
+"Dados":"Manhã: [6, 6, 6, 6, 6, 6] Tarde: [6, 6, 6, 6, 6, 6] Noite: [6, 6, 6, 6, 6, 6]",
 
-"Resumo":" Total semanal: 1053   Projeção mensal: 4387.5Eficiência: Acima da meta"
+"Resumo":"  Total semanal: 108   Projeção mensal: 450.0Eficiência: Abaixo da meta"
+
 }
