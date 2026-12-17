@@ -487,5 +487,56 @@ def relatorio_rh_json(dicionario, data, horario, usuario):
             arquivo.write(f'"{"-"*35}":"{"-"*36}",\n')
 
         arquivo.write("\n}")
-            
+
+
+
+def caixa_10op_maior(titulo, x1, x2, x3, x4, x5,
+                    x6, x7, x8, x9, x10):
+
+    
+    imprimir_lento(" " + "-"*175)
+    imprimir_lento(f"|{'|':>176}")
+
+    imprimir_lento(f"|{titulo:^175}|")
+
+    imprimir_lento(f"|{'|':>176}")
+    imprimir_lento(f"|{'-'*175}|")
+
+    
+    imprimir_lento(f"|{'|':>29}{'|':>30}{'|':>29}{'|':>29}{'|':>29}{'|':>30}")
+    imprimir_lento(f"|{'|':>29}{'|':>30}{'|':>29}{'|':>29}{'|':>29}{'|':>30}")
+
+    imprimir_lento(f"|{x1:^28}|{x2:^29}|{x3:^28}|{x4:^28}|{x5:^28}|{x6:^29}|")
+
+    imprimir_lento(f"|{'|':>29}{'|':>30}{'|':>29}{'|':>29}{'|':>29}{'|':>30}")
+    imprimir_lento(f"|{'|':>29}{'|':>30}{'|':>29}{'|':>29}{'|':>29}{'|':>30}")
+
+    imprimir_lento(" " + "-"*175)
+
+    
+    imprimir_lento(f"|{'|':>44}{'|':>44}{'|':>44}{'|':>44}")
+    imprimir_lento(f"|{'|':>44}{'|':>44}{'|':>44}{'|':>44}")
+
+    imprimir_lento(f"|{x7:^43}|{x8:^43}|{x9:^43}|{x10:^43}|")
+
+    imprimir_lento(f"|{'|':>44}{'|':>44}{'|':>44}{'|':>44}")
+    imprimir_lento(f"|{'|':>44}{'|':>44}{'|':>44}{'|':>44}")
+
+    imprimir_lento(" " + "-"*175)
+
+
+
+caixa_10op_maior(
+    "Menu de Gestão Financeira",
+    "1- Despesas Fixas",
+    "2- Custo de Insumos",
+    "3- Custo Unitário Ideal",
+    "4- Preço de Venda",
+    "5- Custo Unitário Real",
+    "6- Receita, Custos e Lucro",
+    "7- Ponto de Equilíbrio",
+    "8- Gerar Relatório TXT",
+    "9- Gerar Relatório JSON",
+    "10- Voltar"
+)
 
