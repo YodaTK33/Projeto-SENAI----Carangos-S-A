@@ -5,23 +5,23 @@ Módulo: Rh      Horário: 20:20:20:
 Título: Cadastro de funcionários      Usuário: Felipe
 
  ------------------------------------------------------------------------------------------------------
-|  Nome:        Felipe     |Endereço: Rua dos Ossos, 43         |  Horas tarbalhadas no mês  :  300   |
+|  Nome:        Felipe     |Endereço: Rua dos Ossos, 43         |  Horas tarbalhadas no mês  :  300    |
 |   Cpf:    098.137.815-30 |        Filhos:              0      |    Salário bruto      13500          |
 | Telefone: (75) 992054717 |   Cargo:          Supervisor       |   Salário liquido    20722.5         |
  ------------------------------------------------------------------------------------------------------
-|  Nome:       Algusto     |Endereço: asdasd                    |  Horas tarbalhadas no mês  :  250   |
-|   Cpf:    123.123.123-12 |        Filhos:              12     |    Salário bruto      11250          |
-| Telefone: (12) 123123123 |   Cargo:          Supervisor       |   Salário liquido    13188.75         |
+|  Nome:       Algusto     |Endereço: asdasd                    |  Horas tarbalhadas no mês  :  300    |
+|   Cpf:    123.123.123-32 |        Filhos:              23     |    Salário bruto      13500          |
+| Telefone: (32) 123123123 |   Cargo:          Supervisor       |   Salário liquido    16352.5         |
  ------------------------------------------------------------------------------------------------------
-|  Nome:         asda      |Endereço: asdas                     |  Horas tarbalhadas no mês  :  300   |
-|   Cpf:    123.123.123-54 |        Filhos:              2      |    Salário bruto      13500          |
-| Telefone: (12) 123123123 |   Cargo:          Supervisor       |   Salário liquido    20342.5         |
+|  Nome:        asdasd     |Endereço: asdasd                    |  Horas tarbalhadas no mês  :  260    |
+|   Cpf:    342.234.234-43 |        Filhos:              2      |    Salário bruto      18200          |
+| Telefone: (12) 123123123 |   Cargo:           Gerente         |   Salário liquido    25317.0         |
  ------------------------------------------------------------------------------------------------------
-|  Nome:        asdasd     |Endereço: asdasd                    |  Horas tarbalhadas no mês  :  190   |
-|   Cpf:    123.123.123-87 |        Filhos:              2      |    Salário bruto       8550          |
-| Telefone: (23) 123123123 |   Cargo:          Supervisor       |   Salário liquido    8784.25         |
+|  Nome:       asdadasd    |Endereço: asdasdas                  |  Horas tarbalhadas no mês  :  290    |
+|   Cpf:    543.543.345-23 |        Filhos:              2      |    Salário bruto      20300          |
+| Telefone: (12) 123123123 |   Cargo:           Gerente         |   Salário liquido    30220.5         |
  ------------------------------------------------------------------------------------------------------
-|  Nome:        xcvxcv     |Endereço: asdasd                    |  Horas tarbalhadas no mês  :  260   |
-|   Cpf:    456.456.456-45 |        Filhos:              5      |    Salário bruto      18200          |
-| Telefone: (12) 123123123 |   Cargo:           Gerente         |   Salário liquido    24747.0         |
+|  Nome:      asdasdxzc    |Endereço: asdasdas                  |  Horas tarbalhadas no mês  :  300    |
+|   Cpf:    123.123.567-54 |        Filhos:              2      |    Salário bruto      21000          |
+| Telefone: (12) 123123123 |   Cargo:           Gerente         |   Salário liquido    31855.0         |
  ------------------------------------------------------------------------------------------------------

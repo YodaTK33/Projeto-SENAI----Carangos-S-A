@@ -13,6 +13,7 @@ import financeiro
 
 import estoque
 
+import gerenciar_relatorios
 
 inicializar = False
 
@@ -25,7 +26,7 @@ def Sistema_Carangos_SA():
             interfaces.titulo_x100("Sistema Carangos S/A")
             print()
 
-        interfaces.caixa_4op("Opções", "1- Operacional", "2- Estoque", "3- Financeiro", "4- Recursos Humanos")
+        interfaces.caixa_5op("Opções", "1- Operacional", "2- Estoque", "3- Financeiro", "4- Recursos Humanos", "5- Gerenciar relatórios")
 
         print()
         print("Digite 0 para sair")
@@ -47,6 +48,9 @@ def Sistema_Carangos_SA():
 
             case 4:
                 rh.rh()
+
+            case 5:
+                gerenciar_relatorios.gerenc_relatorios()
 
             case 0:
                 break

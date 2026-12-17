@@ -478,13 +478,13 @@ def relatorio_rh_json(dicionario, data, horario, usuario):
 
         for nome in dicionario:
 
-            arquivo.write(f'"{"-"*35}":"{"-"*35}",\n')
+            arquivo.write(f'"{"-"*35}":"{"-"*36}",\n')
 
             arquivo.write(f'"Nome":"{nome}     Endereço: {dicionario[nome]["endereco"]}     Horas trabalhadas no mês: {dicionario[nome]["horas/mes"]}",\n')
             arquivo.write(f'"Cpf":"{dicionario[nome]["cpf"]}     Filhos: {dicionario[nome]["filhos"]}     Salário bruto: {dicionario[nome]["salario"]}",\n')
             arquivo.write(f'"Telefone":"{dicionario[nome]["telefone"]}     Cargo: {dicionario[nome]["cargo"]}     Salário líquido: {dicionario[nome]["salario_liquido"]}",\n')
 
-            arquivo.write(f'"{"-"*35}":"{"-"*35}",\n')
+            arquivo.write(f'"{"-"*35}":"{"-"*36}",\n')
 
         arquivo.write("\n}")
             

@@ -271,7 +271,13 @@ def registrar_funcionario_rh():
         except FileNotFoundError:
             pass
 
-        if nome_cadastrado == False:
+        if nome_cadastrado == True:
+            print()
+            print("Funcionário já cadastrado!")
+            print()
+            time.sleep(2.5)
+
+        else:
             break
 
     while True:
@@ -312,7 +318,13 @@ def registrar_funcionario_rh():
         except FileNotFoundError:
             pass
 
-        if cpf_cadastrado == False:
+        if cpf_cadastrado == True:
+            print()
+            print("Cpf já cadastrado!")
+            print()
+            time.sleep(2.5)
+
+        else:
             break
 
     with open("funcionarios_temporarios.txt", "a", encoding="utf-8") as arquivo:
@@ -329,7 +341,7 @@ def registrar_relatorio_rh_json():
 
         for linha in arquivo:
 
-            nome_registrado, cpf_registrado = linha.strip.split(":")
+            nome_registrado, cpf_registrado = linha.strip().split(":")
 
             nome_e_cpf[nome_registrado] = cpf_registrado
         

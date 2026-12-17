@@ -196,7 +196,9 @@ def rh():
 
         utils.registrar_relatorio_rh_json()
 
-        with open("")
+        #Limpar funcionarios_temporarios para uma futura execução
+        with open("funcionarios_temporarios.txt", "w", encoding="utf-8") as arquivo:
+            pass
         
         interfaces.relatorio_rh("relatorio_rh.txt", funcionarios, data, horario, usuario)
 
