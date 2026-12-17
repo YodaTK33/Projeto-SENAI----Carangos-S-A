@@ -127,7 +127,7 @@ def operacional():
 
                                      media_diaria_tarde, media_diaria_noite, proj_mensal_noite,
                                      
-                                      total_semanal, media_diaria, projecao_mensal)
+                                      total_semanal, media_diaria, projecao_mensal, data, horario, usuario)
 
 
     #===========================================Dicionário para o json=============================================

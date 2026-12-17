@@ -364,7 +364,7 @@ def caixa_8op_maior(titulo, x1, x2, x3, x4, x5, x6, x7, x8):
 
 
 
-def relatorio_rh(nome_relatorio, dicionario):
+def relatorio_rh(nome_relatorio, dicionario, data, horario, usuario):
     with open(nome_relatorio, "w", encoding="utf-8") as arquivo:
         arquivo.write(" ")
         arquivo.write("="*46)
@@ -374,16 +374,23 @@ def relatorio_rh(nome_relatorio, dicionario):
         arquivo.write("\n")
         arquivo.write("\n")
 
+        arquivo.write(f"Empresa: Carangos S/A      Data: {data}\n")
+        arquivo.write(f"Módulo: Rh      Horário: {horario}\n")
+        arquivo.write(f"Título: Cadastro de funcionários      Usuário: {usuario}")
+
+        arquivo.write("\n")
         arquivo.write(f"\n")
+
         arquivo.write(" ")
         arquivo.write(f"{"-"*102}")
+
         for nome in dicionario:
 
-            arquivo.write(f"\n|{"Nome:":^10}{nome:^16}{"|":>}{"Endereço:":^3} {dicionario[nome]["endereco"]:<26}{"|"}{"Horas tarbalhadas no mês":^28}: {dicionario[nome]["horas/mes"]:^5}{"|":>3}")
+            arquivo.write(f"\n|{"Nome:":^10}{nome:^16}{"|":>}{"Endereço:":^3} {dicionario[nome]["endereco"]:<26}{"|"}{"Horas tarbalhadas no mês":^28}: {dicionario[nome]["horas/mes"]:^5}{"|":>4}")
 
             arquivo.write(f"\n|{"Cpf:":^10}{dicionario[nome]["cpf"]:^16}{"|":>}{"Filhos:":^24}{dicionario[nome]["filhos"]:^12}{"|"}{"Salário bruto":^22}{dicionario[nome]["salario"]:^8}{"|":>9}")
 
-            arquivo.write(f"\n|{"Telefone:":^11}({dicionario[nome]["DDD"]:^2}){dicionario[nome]["telefone"]:^11}{"|":>}{"Cargo:":^12}{dicionario[nome]["cargo"]:^24}{"|"}{"Salário liquido":^22}{round(dicionario[nome]["salario_liquido"], 2):^4}{"|":>10}")
+            arquivo.write(f"\n|{"Telefone:":^11}({dicionario[nome]["DDD"]:^2}){dicionario[nome]["telefone"]:^11}{"|":>}{"Cargo:":^12}{dicionario[nome]["cargo"]:^24}{"|"}{"Salário liquido":^22}{dicionario[nome]["salario_liquido"]:^4}{"|":>10}")
 
             arquivo.write(f"\n")
             arquivo.write(" ")
@@ -392,16 +399,16 @@ def relatorio_rh(nome_relatorio, dicionario):
 
 
 
-def relatorio_operacional(titulo, producao_manha, producao_tarde, producao_noite, eficiencia_manha, eficiencia_tarde, eficiencia_noite, eficiencia_total, eficiencia_str_manha, eficiencia_str_tarde, eficiencia_str_noite, eficiencia_str_total, total_semanal_manha, media_diaria_manha, proj_mensal_manha, proj_mensal_tarde, total_semanal_tarde, total_semanal_noite, media_diaria_tarde, media_diaria_noite, proj_mensal_noite, total_semanal, media_diaria, projecao_mensal):
+def relatorio_operacional(titulo, producao_manha, producao_tarde, producao_noite, eficiencia_manha, eficiencia_tarde, eficiencia_noite, eficiencia_total, eficiencia_str_manha, eficiencia_str_tarde, eficiencia_str_noite, eficiencia_str_total, total_semanal_manha, media_diaria_manha, proj_mensal_manha, proj_mensal_tarde, total_semanal_tarde, total_semanal_noite, media_diaria_tarde, media_diaria_noite, proj_mensal_noite, total_semanal, media_diaria, projecao_mensal, data, horario, usuario):
 
 
     with open(titulo, "w", encoding="utf-8") as arquivo:
         arquivo.write("="*56)
         arquivo.write("Relatório Operacional")
         arquivo.write("="*57)
-        arquivo.write(f"\n|{"|":>133}")
-        arquivo.write(f"\n|{"|":>133}")
-        arquivo.write(f"\n|{"|":>133}\n")
+        arquivo.write(f"\n|  Empresa: Carangos S/A      Data: {data}{"|":>89}")
+        arquivo.write(f"\n|  Módulo: Rh      Horário: {horario}{"|":>97}")
+        arquivo.write(f"\n|  Título: Produção e eficiência      Usuário: {usuario:^12}{"|":>75}\n")
         arquivo.write(" ")
         arquivo.write("-"*132)
         arquivo.write(" ")
@@ -451,4 +458,34 @@ def relatorio_operacional_json(empresa, modulo, titulo, data, horario, usuario, 
         arquivo.write(f'"Resumo":"{f"Total semanal: {total_semanal}":^22} {f"Projeção mensal: {projecao_mensal}":^22}{f"Eficiência: {eficiencia_str}":^22}"\n')
 
         arquivo.write("\n}\n")
+
+
+
+def relatorio_rh_json(dicionario, data, horario, usuario):
+
+    with open("relatorio_rh.json", "w", encoding="utf-8") as arquivo:
+
+        arquivo.write("{\n\n")
+
+        arquivo.write(f'"Empresa":"Carangos S/A",\n')
+        arquivo.write(f'"Módulo":"Rh",\n')
+        arquivo.write(f'"Título":"Cadastro de funcionários",\n')
+        arquivo.write(f'"Data":"{data}",\n')
+        arquivo.write(f'"Horário":"{horario}",\n')
+        arquivo.write(f'"Usuário":"{usuario}",')
+
+        arquivo.write("\n\n")
+
+        for nome in dicionario:
+
+            arquivo.write(f'"{"-"*35}":"{"-"*35}",\n')
+
+            arquivo.write(f'"Nome":"{nome}     Endereço: {dicionario[nome]["endereco"]}     Horas trabalhadas no mês: {dicionario[nome]["horas/mes"]}",\n')
+            arquivo.write(f'"Cpf":"{dicionario[nome]["cpf"]}     Filhos: {dicionario[nome]["filhos"]}     Salário bruto: {dicionario[nome]["salario"]}",\n')
+            arquivo.write(f'"Telefone":"{dicionario[nome]["telefone"]}     Cargo: {dicionario[nome]["cargo"]}     Salário líquido: {dicionario[nome]["salario_liquido"]}",\n')
+
+            arquivo.write(f'"{"-"*35}":"{"-"*35}",\n')
+
+        arquivo.write("\n}")
+            
 

@@ -223,6 +223,85 @@ def obter_cpf(mensagem):
             print("Cpf inválido!")
             print()
 
+def registrar_funcionario_rh():
+
+    while True:
+
+        print()
+        print("Digite 0 para voltar")
+        print()
+
+        nome = obter_nome("Nome: ")
+
+        if nome == "0":
+
+            nome, cpf = "0", "000000000"
+
+            return nome, cpf 
+        
+        nome_cadastrado = False
+
+        try:
+
+            with open("funcionarios_rh.txt", "r", encoding="utf-8") as arquivo:
+
+                for linha in arquivo:
+
+                    nome_registrado, cpf_registrado = linha.split(":")
+
+                    if nome.replace(" ", "").lower() == nome_registrado.replace(" ", "").lower():
+
+                        nome_cadastrado = True
+
+        except FileNotFoundError:
+            break
+
+        if nome_cadastrado == True:
+            print()
+            print("Funcionário já cadastrado!")
+            print()
+            time.sleep(3)
+
+        else:
+            break
+
+    while True:
+                            
+        cpf = obter_cpf("Cpf: ")
+
+        cpf_cadastrado = False
+
+        try:
+
+            with open("funcionarios_rh.txt", "r", encoding="utf-8") as arquivo:
+
+                for linha in arquivo:
+
+                    nome_registrado, cpf_registrado = linha.strip().split(":")
+
+                    if cpf == cpf_registrado:
+                        print()
+                        print("Cpf já registrado!")
+                        print()
+                        time.sleep(3)
+                        cpf_cadastrado = True
+
+            if cpf_cadastrado == False:
+
+                break
+
+        except FileNotFoundError:
+            break
+
+    if cpf_cadastrado == False and nome_cadastrado == False:
+
+        cpf_json = cpf.replace(".", "").replace("-", "")
+
+        with open("funcionarios_rh.txt", "a", encoding="utf-8") as arquivo:
+        
+            arquivo.write(f"{nome}:{cpf_json}\n")
+
+        return nome, cpf
 
 def obter_endereco(mensagem):
 
@@ -249,19 +328,32 @@ def obter_DDD(mensagem):
 
     while True:
 
-        a = int(input(mensagem))
+        try:
 
-        if len(str(a)) == 2:
-            return a
+            print()
+            print("Ex: 71  --> (71)")
+            print()
+            a = int(input(mensagem))
 
-        elif len(str(a)) > 2:
+            if len(str(a)) == 2:
+                return a
+
+            elif len(str(a)) > 2:
+                print()
+                print("DDD muito grande!")
+                print()
+                time.sleep(1)
+            else:
+                print()
+                print("DDD muito curto!")
+                print()
+                time.sleep(1)
+
+        except ValueError:
             print()
-            print("DDD muito grande!")
+            print("Digite apenas números!")
             print()
-        else:
-            print()
-            print("DDD muito curto!")
-            print()
+            time.sleep(1)
 
 
 def obter_telefone(mensagem):
@@ -269,7 +361,15 @@ def obter_telefone(mensagem):
     while True:
 
         try:
+
+            print()
+            print("Ex: 999999999 --> 99999-9999")
+            print()
+            
             a = int(input(mensagem))
+
+            if str(a) == "0":
+                return "0"
 
             if len(str(a)) == 9:
                 return a
@@ -447,7 +547,12 @@ def obter_hora():
             print("-"*80)
             print("Ex: 201017  -->  20:10:17")
             print()
+
             a = input("Horário:")
+
+            horas = a[:2]
+            min = a[2:4]
+            seg = a[4:]
 
             if len(a) != 6:
                 print()
@@ -461,6 +566,23 @@ def obter_hora():
                 print()
                 continue
             
+            if 0 < int(horas) > 24:
+                print()
+                print("Digite um horário válido!")
+                print()
+                continue
+
+            if 0 < int(min) > 60:
+                print()
+                print("Digite um horário válido!")
+                print()
+                continue
+
+            if 0 < int(seg) > 60:
+                print()
+                print("Digite um horário válido!")
+                print()
+                continue
 
             horario = f"{a[:2]}:{a[2:4]}:{a[4:]}:"
 
@@ -479,7 +601,7 @@ def obter_horas_trabalhadas(mensagem):
         print("Max: 300")
         a = int(input(mensagem))
 
-        if 300 <= a >= 0:
+        if 0 <= a <= 300:
             return a
 
         else:
@@ -614,6 +736,8 @@ def registro_ou_login():
         with open("login.txt", "a", encoding="utf-8") as arquivo:
 
             arquivo.write(f"{permissao_do_usuario}:{usuario}:{senha}\n")
+
+        return usuario
 
     #Se estiver registrado
     if registrado == True:

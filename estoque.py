@@ -4,7 +4,7 @@ import json
 import os
 
 
-def cadastrar_estoque():
+def estoque():
 
     producao_diaria = 28
     estoque = []
@@ -440,7 +440,3 @@ def cadastrar_estoque():
 
     return custo_insumos_veiculo
 
-
-# CHAMADA DA FUNÇÃO
-
-custo_insumos_veiculo = cadastrar_estoque()

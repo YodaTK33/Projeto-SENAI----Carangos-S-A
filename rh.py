@@ -31,54 +31,35 @@ def rh():
             break
 
         print()
+        interfaces.titulo_x100("Cadastro ou login de usuário")
+        print()
+
+        usuario = utils.registro_ou_login()
+
+        data = utils.obter_data()
+
+        horario = utils.obter_hora()
+
+        print()
         interfaces.titulo_x100("Cadastro de funcionários")
         print()
 
 
         for i in range(5):
 
-            print()
-            print("Digite 0 para voltar")
-            print()
+            nome, cpf = utils.registrar_funcionario_rh()  
 
-            nome = utils.obter_nome("Nome: ")
             if nome.replace(" ", "") == "0":
                 break
 
-            print()
-
-            while True:
-
-                cpf = utils.obter_cpf("Cpf: ")
-
-                if len(funcionarios) == 0:
-                    break
-
-                valido = True
-
-                for i in funcionarios:
-
-                    if cpf == funcionarios[i]["cpf"]:
-
-                        valido = False
-
-                if valido == False:
-
-                    while True:
-                        print()
-                        print("Cpf já registrado!")
-                        print()
-                        input("Pressione qualquer tecla para continuar")
-                        break
-                if valido == True:
-                    break
-
+            
 
             print()
             print("Digite 0 para voltar")
             print()
 
             endereco = utils.obter_endereco("Endereço: ")
+
             if endereco.replace(" ", "") == "0":
                 break
 
@@ -88,7 +69,15 @@ def rh():
 
             print()
 
+
+            print()
+            print("Digite 0 para voltar")
+            print()
+
             telefone = utils.obter_telefone("Telefone: ")
+
+            if telefone == "0":
+                break
 
             print()
 
@@ -174,15 +163,16 @@ def rh():
             else:
                 porcentagem_irrf = 0.275
 
+            irrf_filho_mensal = 190
+            
+            imposto_por_filho = irrf_filho_mensal * filhos
+
             desconto_inss = salario * porcentagem_inss
 
             desconto_irrf = salario * porcentagem_irrf
 
-            salario_liquido = salario_total - desconto_irrf - desconto_inss
+            salario_liquido = salario_total - desconto_irrf - desconto_inss - imposto_por_filho
 
-            irrf_filho_mensal = 190
-
-            imposto_por_filho = irrf_filho_mensal = filhos
 
             funcionarios[nome] = {
 
@@ -204,7 +194,17 @@ def rh():
 
             }
 
-        interfaces.relatorio_rh("relatorio_rh.txt", funcionarios)
+        with open("funcioonarios_rh.txt", "w", encoding="utf-8") as arquivo:
+            pass
+
+        with open("funcionarios_rh.txt", "a", encoding="utf-8") as arquivo:
+        
+            arquivo.write(f"{nome}:{cpf}\n")
+
+        interfaces.relatorio_rh("relatorio_rh.txt", funcionarios, data, horario, usuario)
+
+        interfaces.relatorio_rh_json(funcionarios, data, horario, usuario)
+
         break
 
 
