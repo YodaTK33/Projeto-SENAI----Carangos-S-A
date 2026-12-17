@@ -106,7 +106,7 @@ def financeiro():
                         json.dump(despesas, arquivo, indent=4, ensure_ascii=False)
 
                     # Confirma o cadastro da despesa.
-                    print("Despesa cadastrada com sucesso!")
+                    print("Despesa cadastrada")
                     print(f"Nome: {despesa}")
                     print(f"Valor: R$ {valor:.2f}")
                 case 2:
