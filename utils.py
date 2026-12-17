@@ -155,7 +155,10 @@ def obter_nome(mensagem):
 
         a = str(input(mensagem))
 
-        if a.isalpha():
+        if a.replace(" ", "") == "0":
+            return "0"
+
+        if a != "" and a.replace(" ", "").isalpha():
             return a
 
         else:
@@ -163,12 +166,42 @@ def obter_nome(mensagem):
             print("Digite um nome válido!")
             print()
 
-
 def obter_senha(mensagem):
 
     while True:
 
         a = input(mensagem)
+
+        if not a.isdigit():
+            print()
+            print("Digite apenas números!")
+            print()
+            continue
+
+        if len(a) != 4:
+
+            print()
+            print("Digite uma senha de 4 digitos!")
+            print()
+
+        else:
+
+            print()
+            print("Senha registrada com sucesso!")
+            print()
+
+            return a
+
+
+
+def obter_senha2(mensagem):
+
+    while True:
+
+        a = input(mensagem)
+
+        if a.replace(" ", "") == "sair":
+            return "sair"
 
         if not a.isdigit():
             print()
@@ -233,7 +266,7 @@ def registrar_funcionario_rh():
 
         nome = obter_nome("Nome: ")
 
-        if nome == "0":
+        if nome.replace(" ", "") == "0":
 
             nome, cpf = "0", "000000000"
 
@@ -800,7 +833,11 @@ def registro_ou_login():
 
         while True:
 
-            senha_do_usuario = obter_senha("Senha: ")
+            print('Digite "sair"')
+            senha_do_usuario = obter_senha2("Senha: ")
+
+            if senha_do_usuario == "sair":
+                return "sair"
 
             if senha_do_usuario == senha_correta:
                 print()

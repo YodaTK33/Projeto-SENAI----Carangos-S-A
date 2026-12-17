@@ -36,6 +36,12 @@ def rh():
 
         usuario = utils.registro_ou_login()
 
+        if usuario == "sair":
+            break
+
+        if usuario == "0":
+            break
+
         data = utils.obter_data()
 
         horario = utils.obter_hora()
@@ -45,7 +51,7 @@ def rh():
         print()
 
 
-        for i in range(5):
+        for i in range(1):
 
             nome, cpf = utils.registrar_funcionario_rh()  
 
@@ -125,39 +131,54 @@ def rh():
             print()
 
             if horas_trabalhadas_mes > 160:
+
                 horas_extra = horas_trabalhadas_mes - 160
 
-            salario_extra = (valor_hora[cargo] * 1.5) * horas_extra
+                salario = valor_hora[cargo] * (horas_trabalhadas_mes - horas_extra)
 
-            salario = valor_hora[cargo] * horas_trabalhadas_mes
+                if cargo in ["Operário", "Supervisor"]:
+                    salario_extra = (valor_hora[cargo] * 1.5) * horas_extra
+
+                else:
+                    salario_extra = valor_hora[cargo] * horas_extra
+
+
+            else:
+
+                horas_extra = 0
+            
+                salario_extra = 0
+
+                salario = valor_hora[cargo] * horas_trabalhadas_mes
 
             salario_total = salario + salario_extra
 
-            if  salario <= 1500:
+
+            if  salario_total <= 1500:
                 porcentagem_inss = 0.075
 
-            elif 3000 <= salario > 1500:
+            elif 3000 >= salario_total > 1500:
                 porcentagem_inss = 0.09
 
-            elif 4500 <= salario > 3000:
+            elif 4500 >= salario_total > 3000:
                 porcentagem_inss = 0.12
 
-            elif 8000 <= salario > 4500:
+            elif 8000 >= salario_total > 4500:
                 porcentagem_inss = 0.14
 
             else:
-                porcentagem_inss = 18
+                porcentagem_inss = 0.18
 
-            if salario <= 2500:
+            if salario_total <= 2500:
                 porcentagem_irrf = 0
 
-            elif 3500 <= salario > 2500:
+            elif 3500 >= salario_total > 2500:
                 porcentagem_irrf = 0.075
 
-            elif 4500 <= porcentagem_irrf > 3500:
+            elif 4500 >= salario_total > 3500:
                 porcentagem_irrf = 0.15
 
-            elif 5500 <= porcentagem_irrf > 4500:
+            elif 5500 >= salario_total > 4500:
                 porcentagem_irrf = 0.225
 
             else:
@@ -167,9 +188,9 @@ def rh():
             
             imposto_por_filho = irrf_filho_mensal * filhos
 
-            desconto_inss = salario * porcentagem_inss
+            desconto_inss = salario_total * porcentagem_inss
 
-            desconto_irrf = salario * porcentagem_irrf
+            desconto_irrf = salario_total * porcentagem_irrf
 
             salario_liquido = salario_total - desconto_irrf - desconto_inss - imposto_por_filho
 
@@ -184,7 +205,7 @@ def rh():
                 "cargo":cargo,
                 "horas/mes":horas_trabalhadas_mes,
                 "horas_extra":horas_extra,
-                "salario":salario,
+                "salario":round(salario_total, 2),
                 "porcentagem_inss":f"{porcentagem_inss*100}",
                 "porcentagem_irrf":f"{porcentagem_irrf*100}",
                 "desconto_inss":f"{round(desconto_inss, 2)}",
