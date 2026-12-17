@@ -11,7 +11,8 @@ import rh
 
 import financeiro
 
-import estoque
+from estoque import cadastrar_estoque
+
 
 inicializar = False
 
@@ -39,7 +40,7 @@ def Sistema_Carangos_SA():
                 operacional.operacional()
 
             case 2:
-                estoque.estoque()
+                cadastrar_estoque()
 
             case 3:
                 financeiro.financeiro()
