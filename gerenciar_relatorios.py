@@ -21,12 +21,18 @@ def apagar_relatorios():
             return
 
         case 1:
-            interfaces.caixa_2op("1- relatorio.operacional.txt", "2- relatorio_operacional.json")
+            interfaces.caixa_2op("Escolha o arquivo", "1- relatorio.operacional.txt", "2- relatorio_operacional.json")
+            print()
+            print("Digite 0 para sair")
+            print()
 
-            apagar = utils.opcoes_de_escolha("Escolha: ", 2, 1)
+            apagar = utils.opcoes_de_escolha("Escolha: ", 2, 0)
 
             match apagar:
 
+                case 0:
+                    return
+                
                 case 1:
                     with open("relatorio_operacional.txt", "w", encoding="utf-8") as arquivo:
                         pass
@@ -36,17 +42,54 @@ def apagar_relatorios():
                         pass
 
         case 2:
-            pass
+
+            interfaces.caixa_2op("Escolha o arquivo", "1- estoque.txt", "2- estoque.json")
+            print()
+            print("Digite 0 para sair")
+            print()
+
+            apagar = utils.opcoes_de_escolha("Escolha: ", 2, 0)
+
+            match apagar:
+
+                case 0:
+                    return
+                
+                case 1:
+                    with open("estoque.txt", "w", encoding="utf-8") as arquivo:
+                        pass
+
+                case 2:
+                    with open("estoque.json", "w", encoding="utf-8") as arquivo:
+                        pass
+
 
         case 3:
-            pass
+            interfaces.caixa_2op("Escolha o arquivo", "", "")
+            print()
+            print("Digite 0 para sair")
+            print()
+
+            apagar = utils.opcoes_de_escolha("Escolha: ", 2, 0)
+
+            match apagar:
+
+                case 0:
+                    return
 
         case 4:
 
-            interfaces.caixa_3op("1- relatorio_rh.txt", "2- relatorio_rh.json", "3- funcionarios_rh.txt")
+            interfaces.caixa_3op("Escolha o arquivo", "1- relatorio_rh.txt", "2- relatorio_rh.json", "3- funcionarios_rh.txt")
+            print()
+            print("Digite 0 para sair")
+            print()
+            
+            apagar = utils.opcoes_de_escolha("Escolha: ", 3, 0)
 
-            apagar = utils.opcoes_de_escolha("Escolha: ", 3, 1)
             match apagar:
+
+                case 0:
+                    return
 
                 case 1:
                     with open("relatorio_rh.txt", "w", encoding="utf-8") as arquivo:

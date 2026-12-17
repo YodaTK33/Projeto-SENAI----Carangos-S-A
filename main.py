@@ -26,13 +26,13 @@ def Sistema_Carangos_SA():
             interfaces.titulo_x100("Sistema Carangos S/A")
             print()
 
-        interfaces.caixa_5op("Opções", "1- Operacional", "2- Estoque", "3- Financeiro", "4- Recursos Humanos", "5- Gerenciar relatórios")
+        interfaces.caixa_5op("Opções", "1- Operacional", "2- Estoque", "3- Financeiro", "4- Recursos Humanos", "5- Apagar relatórios")
 
         print()
         print("Digite 0 para sair")
         print()
 
-        escolha = utils.opcoes_de_escolha("Escolha: ", 4, 0)
+        escolha = utils.opcoes_de_escolha("Escolha: ", 5, 0)
         print()
 
         match escolha:
@@ -50,7 +50,7 @@ def Sistema_Carangos_SA():
                 rh.rh()
 
             case 5:
-                gerenciar_relatorios.gerenc_relatorios()
+                gerenciar_relatorios.apagar_relatorios()
 
             case 0:
                 break
