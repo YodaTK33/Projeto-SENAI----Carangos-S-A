@@ -6,4 +6,4 @@ Integrantes:
 
 * Felipe Lutierre Queiroz Cora
 * Elias Costa dos Santos 
-* Italo Santiago Lima
+* Italo Lima
