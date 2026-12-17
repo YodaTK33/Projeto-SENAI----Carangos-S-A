@@ -1,7 +1,9 @@
 
 import time
 
-def imprimir_lento(texto, velocidade=0.001):
+import config
+
+def imprimir_lento(texto, velocidade=0.0000001):
     for i in texto:
         print(i, end="", flush=True)
         time.sleep(velocidade)
@@ -307,4 +309,146 @@ def caixa_8op(titulo, x1, x2, x3, x4, x5, x6, x7, x8):
 #                                       |                        |                        |
 #                                       |                        |                        |
 #                                        ------------------------ ------------------------
+
+
+
+
+def caixa_8op_maior(titulo, x1, x2, x3, x4, x5, x6, x7, x8):
+    
+    imprimir_lento(" "+"-"*175)
+    imprimir_lento(f"|{"|":>176}")
+
+    imprimir_lento(f"|{titulo:^175}{"|":>}")
+
+    imprimir_lento(f"|{"|":>176}")
+    imprimir_lento(f"|{"-"*175}{"|":>}")
+    imprimir_lento(f"|{"|":>29}{"|":>30}{"|":>29}{"|":>29}{"|":>29}{"|":>30}")
+    imprimir_lento(f"|{"|":>29}{"|":>30}{"|":>29}{"|":>29}{"|":>29}{"|":>30}")
+
+    imprimir_lento(f"|{x1:^28}{"|"}{x2:^29}{"|"}{x3:^28}{"|"}{x4:^28}{"|"}{x5:^28}{"|"}{x6:^29}{"|":>}")
+
+    imprimir_lento(f"|{"|":>29}{"|":>30}{"|":>29}{"|":>29}{"|":>29}{"|":>30}")
+    imprimir_lento(f"|{"|":>29}{"|":>30}{"|":>29}{"|":>29}{"|":>29}{"|":>30}")
+    imprimir_lento(" "+"-"*175)
+
+    imprimir_lento(f"{"|":>33}{"|":>55}{"|":>55}")
+    imprimir_lento(f"{"|":>33}{"|":>55}{"|":>55}")
+    imprimir_lento(f"{"|":>33}{x7:^54}{"|"}{x8:^54}{"|"}")
+    imprimir_lento(f"{"|":>33}{"|":>55}{"|":>55}")
+    imprimir_lento(f"{"|":>33}{"|":>55}{"|":>55}")
+    imprimir_lento(f"{"-"*54:>87}{"-"*54:>55}")
+
+
+
+#  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# |                                                                                                                                                                               |
+# |                                                                                    titulo                                                                                     |
+# |                                                                                                                                                                               |
+# |-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+# |                            |                             |                            |                            |                            |                             |
+# |                            |                             |                            |                            |                            |                             |
+# |             x1             |             x2              |             x3             |             x4             |             x5             |             x6              |
+# |                            |                             |                            |                            |                            |                             |
+# |                            |                             |                            |                            |                            |                             |
+#  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#                                 |                                                      |                                                      |
+#                                 |                                                      |                                                      |
+#                                 |                          x7                          |                          x8                          |
+#                                 |                                                      |                                                      |
+#                                 |                                                      |                                                      |
+#                                  ------------------------------------------------------ ------------------------------------------------------
+
+
+
+
+
+
+
+def relatorio_rh(nome_relatorio, dicionario):
+    with open(nome_relatorio, "w", encoding="utf-8") as arquivo:
+        arquivo.write(" ")
+        arquivo.write("="*46)
+        arquivo.write("Relatório RH")
+        arquivo.write("="*47)
+
+        arquivo.write("\n")
+        arquivo.write("\n")
+
+        arquivo.write(f"\n")
+        arquivo.write(" ")
+        arquivo.write(f"{"-"*102}")
+        for nome in dicionario:
+
+            arquivo.write(f"\n|{"Nome:":^10}{nome:^16}{"|":>}{"Endereço:":^3} {dicionario[nome]["endereco"]:<26}{"|"}{"Horas tarbalhadas no mês":^28}R$:{dicionario[nome]["horas/mes"]:^5}{"|":>3}")
+
+            arquivo.write(f"\n|{"Cpf:":^10}{dicionario[nome]["cpf"]:^16}{"|":>}{"Filhos:":^24}{dicionario[nome]["filhos"]:^12}{"|"}{"Salário bruto":^22}{dicionario[nome]["salario"]:^8}{"|":>9}")
+
+            arquivo.write(f"\n|{"Telefone:":^11}({dicionario[nome]["DDD"]:^2}){dicionario[nome]["telefone"]:^11}{"|":>}{"Cargo:":^12}{dicionario[nome]["cargo"]:^24}{"|"}{"Salário liquido":^22}{round(dicionario[nome]["salario_liquido"], 2):^4}{"|":>10}")
+
+            arquivo.write(f"\n")
+            arquivo.write(" ")
+            arquivo.write(f"{"-"*102}")
+
+
+
+
+def relatorio_operacional(titulo, producao_manha, producao_tarde, producao_noite, eficiencia_manha, eficiencia_tarde, eficiencia_noite, eficiencia_total, eficiencia_str_manha, eficiencia_str_tarde, eficiencia_str_noite, eficiencia_str_total, total_semanal_manha, media_diaria_manha, proj_mensal_manha, proj_mensal_tarde, total_semanal_tarde, total_semanal_noite, media_diaria_tarde, media_diaria_noite, proj_mensal_noite, total_semanal, media_diaria, projecao_mensal):
+
+
+    with open(titulo, "w", encoding="utf-8") as arquivo:
+        arquivo.write("="*56)
+        arquivo.write("Relatório Operacional")
+        arquivo.write("="*57)
+        arquivo.write(f"\n|{"|":>133}")
+        arquivo.write(f"\n|{"|":>133}")
+        arquivo.write(f"\n|{"|":>133}\n")
+        arquivo.write(" ")
+        arquivo.write("-"*132)
+        arquivo.write(" ")
+        arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |                  |\n")
+        arquivo.write(f"|  Turno  |   Seg   |   Ter   |   Qua   |   Qui   |   Sex   |   Sab   |  Total | Média/dia | Proj.mês |Prod. Ideal|    Eficiência    |\n")
+        arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |                  |\n")
+        arquivo.write(" ")
+        arquivo.write("-"*132)
+        arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |{f"{round(eficiencia_manha, 2)}%":^18}|\n")
+        arquivo.write(f"|  Manhã  |{round(producao_manha[0], 2):^9}|{round(producao_manha[1], 2):^9}|{round(producao_manha[2], 2):^9}|{round(producao_manha[3], 2):^9}|{round(producao_manha[4], 2):^9}|{round(producao_manha[5], 2):^9}|{round(total_semanal_manha, 2):^8}|{round(media_diaria_manha, 2):^11}|{round(proj_mensal_manha, 2):^10}|{config.CAPACIDADE_MENSAL_PADRAO:^11}|{"":^18}|\n")
+        arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |{eficiencia_str_manha:^18}|\n")
+        arquivo.write(" ")
+        arquivo.write("-"*132)
+        arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |{f"{round(eficiencia_tarde, 2)}%":^18}|\n")
+        arquivo.write(f"|  Tarde  |{round(producao_tarde[0], 2):^9}|{round(producao_tarde[1], 2):^9}|{round(producao_tarde[2], 2):^9}|{round(producao_tarde[3], 2):^9}|{round(producao_tarde[4], 2):^9}|{round(producao_tarde[5], 2):^9}|{round(total_semanal_tarde, 2):^8}|{round(media_diaria_tarde, 2):^11}|{round(proj_mensal_tarde, 2):^10}|{config.CAPACIDADE_MENSAL_PADRAO:^11}|{"":^18}|\n")
+        arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |{eficiencia_str_tarde:^18}|\n")
+        arquivo.write(" ")
+        arquivo.write("-"*132)
+        arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |{f"{round(eficiencia_noite, 2)}%":^18}|\n")
+        arquivo.write(f"|  Noite  |{round(producao_noite[0], 2):^9}|{round(producao_noite[1], 2):^9}|{round(producao_noite[2], 2):^9}|{round(producao_noite[3], 2):^9}|{round(producao_noite[4], 2):^9}|{round(producao_noite[5], 2):^9}|{round(total_semanal_noite, 2):^8}|{round(media_diaria_noite, 2):^11}|{round(proj_mensal_noite, 2):^10}|{config.CAPACIDADE_MENSAL_NOITE:^11}|{"":^18}|\n")
+        arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |{eficiencia_str_noite:^18}|\n")
+        arquivo.write(" ")
+        arquivo.write("-"*132)
+        arquivo.write(f"\n|         |         |         |         |         |         |         |        |           |          |           |{f"{round(eficiencia_total, 2)}%":^18}|\n")
+        arquivo.write(f"|  Geral  |{"":^9}|{"":^9}|{"":^9}|{"":^9}|{"":^9}|{"":^9}|{round(total_semanal, 2):^8}|{round(media_diaria, 2):^11}|{round(projecao_mensal, 2):^10}|{config.CAPACIDADE_TOTAL_MENSAL:^11}|{"":^18}|\n")
+        arquivo.write(f"|         |         |         |         |         |         |         |        |           |          |           |{eficiencia_str_total:^18}|\n")
+        arquivo.write(" ")
+        arquivo.write("-"*132)
+
+
+
+def relatorio_operacional_json(empresa, modulo, titulo, data, horario, usuario, producao_manha, producao_tarde, producao_noite, total_semanal, projecao_mensal, eficiencia_str):
+
+    with open("relatorio_operacional.json", "w", encoding="utf-8") as arquivo:
+        arquivo.write("{\n\n")
+
+        arquivo.write(f'"Empresa":"{empresa}",\n')
+        arquivo.write(f'"Módulo":"{modulo}",\n')
+        arquivo.write(f'"Título":"{titulo}",\n')
+        arquivo.write(f'"Data":"{data}",\n')
+        arquivo.write(f'"Horário":"{horario}",\n')
+        arquivo.write(f'"Usuário":"{usuario}",\n\n')
+
+        arquivo.write(f'"Dados":"{f"Manhã: {producao_manha}":^12} {f"Tarde: {producao_tarde}":^12} {f"Noite: {producao_noite}":^12}",\n\n')
+
+
+        arquivo.write(f'"Resumo":"{f"Total semanal: {total_semanal}":^22} {f"Projeção mensal: {projecao_mensal}":^22}{f"Eficiência: {eficiencia_str}":^22}"\n')
+
+        arquivo.write("\n}\n")
 

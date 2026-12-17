@@ -11,7 +11,10 @@ import rh
 
 import financeiro
 
+import estoque
+
 inicializar = False
+
 def Sistema_Carangos_SA():
 
     while True:
@@ -21,13 +24,14 @@ def Sistema_Carangos_SA():
             interfaces.titulo_x100("Sistema Carangos S/A")
             print()
 
-        interfaces.caixa_4op("Opções", "1- CRUD", "2- ", "3- ", "4- ", "5- ", "6- ", "7- ", "8- ")
+        interfaces.caixa_4op("Opções", "1- Operacional", "2- Estoque", "3- Financeiro", "4- Recursos Humanos")
 
         print()
         print("Digite 0 para sair")
         print()
 
         escolha = utils.opcoes_de_escolha("Escolha: ", 4, 0)
+        print()
 
         match escolha:
 
@@ -35,10 +39,10 @@ def Sistema_Carangos_SA():
                 operacional.operacional()
 
             case 2:
-                pass
+                estoque.estoque()
 
             case 3:
-                pass
+                financeiro.financeiro()
 
             case 4:
                 rh.rh()

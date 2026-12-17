@@ -1,4 +1,5 @@
 
+<<<<<<< HEAD
 from datetime import datetime
 
 estoque = []
@@ -432,3 +433,15 @@ def menu_estoque():
         else:
 
             print("Opção inválida!")
+=======
+
+def estoque():
+
+    while True:
+
+        print("====================================")
+        print("=========ESTOQUE DE INSUMOS=========")
+        print("====================================")
+        
+        break
+>>>>>>> d011f26c6d20b1db4ae9e0feda308199caf9ab3e
