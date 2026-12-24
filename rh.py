@@ -51,7 +51,7 @@ def rh():
         print()
 
 
-        for i in range(1):
+        for i in range(5):
 
             nome, cpf = utils.registrar_funcionario_rh()  
 
